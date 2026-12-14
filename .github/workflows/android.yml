@@ -1,0 +1,38 @@
+name: Android
+on:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Test endpoint validation
+        run: |
+          mkdir -p /tmp/lifesync-tests
+          javac -d /tmp/lifesync-tests android/app/src/main/java/org/lifesync/client/Endpoint.java android/tests/EndpointTest.java
+          java -cp /tmp/lifesync-tests org.lifesync.client.EndpointTest
+      - name: Build debug APK
+        working-directory: android
+        run: gradle --no-daemon :app:assembleDebug :app:lintDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LifeSync-Android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

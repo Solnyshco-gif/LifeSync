@@ -28,11 +28,15 @@ Open https://PHONE_IP:8765 from your other device. Configure the certificate to 
 python -m unittest -v
 ```
 
+## Android app (experimental)
+
+The native Android client is in [android/](android/README.md). It can queue selected files and periodically back up a chosen folder to the existing server. Download the debug APK from the **Android** GitHub Actions runs. A native Android server is not included yet.
+
 ## Limitations and roadmap
 
-This is a manually triggered file vault, not automatic sync. The server uses an access key shared by authorized clients; no per-user accounts, background mobile sync, encryption at rest, resumable transfers, quota enforcement, or recovery verification yet. Large browser downloads may consume significant memory. Use only on a trusted network; do not expose this experimental server to the Internet. Keep an independent copy of important files. Back up the entire data directory when the server is stopped.
+The server is a file vault, not a two-way synchronization engine. The server uses an access key shared by authorized clients; no per-user accounts, encryption at rest, resumable transfers, quota enforcement, or recovery verification yet. Large browser downloads may consume significant memory. Use only on a trusted network; do not expose this experimental server to the Internet. Keep an independent copy of important files. Back up the entire data directory when the server is stopped.
 
-Planned: native Android app, incremental backups, resumable transfers, integrity checks, mobile-friendly photo browsing, multiple devices, and encrypted storage.
+Planned: native Android server, signed Android releases, restore UI, resumable transfers, mobile-friendly photo browsing, multiple device accounts, and encrypted storage.
 
 ## License
 
