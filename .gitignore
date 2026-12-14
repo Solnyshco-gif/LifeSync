@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.lifesync/
+*.sqlite3
+*.crt
+*.key
